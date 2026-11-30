@@ -6,6 +6,7 @@ import { ProfileHeader } from "../profile-header";
 import MultiSelect from "../ui/multi-select";
 import Textarea from "../ui/textarea";
 import Button from "../ui/button";
+import Card from "../card";
 
 export function BusinessCategory() {
   const [selectedRole, setSelectedRole] = useState();
@@ -13,7 +14,7 @@ export function BusinessCategory() {
   const [bio, setBio] = useState("");
 
   return (
-    <div className="space-y-[40px] bg-white p-[24px] rounded-[12px]  shadow-[0_0_15px_rgba(0,0,0,0.15)]">
+    <Card className="space-y-[40px]  p-[24px] rounded-[12px]">
       <ProfileHeader
         title="Business Category"
         subtitle="Help us tailor your experience"
@@ -24,6 +25,7 @@ export function BusinessCategory() {
           label="Industry"
           placeholder="Food & Groceries"
           value={selectedRole}
+          className="w-full !border !border-[#C7C7C7] !bg-[#F7F7F7]"
           //   onValueChange={setSelectedRole}
           options={[
             { value: "admin", label: "Administrator" },
@@ -50,9 +52,9 @@ export function BusinessCategory() {
         onChange={(e) => setBio(e.target.value)}
       />
 
-      <Button variant="primary" size="save">
+      <Button variant="primary" size="md">
         Save Changes
       </Button>
-    </div>
+    </Card>
   );
 }

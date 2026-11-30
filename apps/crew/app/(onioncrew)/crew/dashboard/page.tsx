@@ -28,13 +28,13 @@ export default async function Page() {
 
   return (
     <main className="space-y-[24px]">
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center max-lg:flex-wrap max-lg:gap-[24px]">
         <Header
           heading="Good morning, Yetty Mama Lounge 👋"
           subHeading="Here's what's happening with your business today — Tuesday, Mar 24, 2026"
         />
 
-        <button className="inline-flex items-center justify-center gap-1 p-2 border border-gray-200 rounded-lg bg-white text-[14px] font-medium text-gray-700">
+        <button className="inline-flex items-center max-lg:ml-auto justify-center gap-1 p-2 border border-gray-200 rounded-lg bg-white text-[14px] font-medium text-gray-700">
           <CalendarIcon />
           Mar 2026
         </button>

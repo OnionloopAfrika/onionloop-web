@@ -1,12 +1,11 @@
-import ManageBilling from "@/components/layouts/manage-billing"
-
+import ManageBilling from "@/components/layouts/manage-billing";
 
 const page = () => {
-    return (
-        <main className='w-full'>
-            <ManageBilling />
-        </main>
-    )
-}
+  return (
+    <main className="w-full">
+      <ManageBilling />
+    </main>
+  );
+};
 
-export default page
+export default page;

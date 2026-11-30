@@ -150,10 +150,16 @@ const statusBadge: Record<
 
 const pageSize = 10;
 
-export const OrdersTable = () => {
+interface OrdersTableProps {
+  initialStatusFilter?: OrderStatus | "all";
+}
+
+export const OrdersTable = ({
+  initialStatusFilter = "all",
+}: OrdersTableProps) => {
   const [search, setSearch] = useState("");
   const [staffFilter, setStaffFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState<string>(initialStatusFilter);
   const [dateFrom, setDateFrom] = useState("2026-05-08");
   const [showCalendar, setShowCalendar] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -191,8 +197,8 @@ export const OrdersTable = () => {
   return (
     <div className="space-y-4">
       <Card className="!p-0 overflow-hidden">
-        <div className="flex min-w-0 flex-wrap items-center gap-[9px] border-b border-gray-100 p-4">
-          <div className="min-w-[220px] ">
+        <div className="flex min-w-0 flex-wrap items-center gap-[9px] border-b border-gray-100 p-4 max-lg:flex-col max-lg:items-stretch">
+          <div className="min-w-[220px] max-lg:w-full max-lg:min-w-0">
             <SearchInput
               placeholder="Search products"
               value={search}
@@ -204,7 +210,7 @@ export const OrdersTable = () => {
             />
           </div>
 
-          <div className="relative w-[160px] shrink-0">
+          <div className="relative w-[160px] shrink-0 max-lg:w-full">
             <Input
               type="text"
               aria-label="Filter orders from date"
@@ -241,7 +247,7 @@ export const OrdersTable = () => {
             )}
           </div>
 
-          <div className="w-[145px] shrink-0">
+          <div className="w-[145px] shrink-0 max-lg:w-full">
             <Select
               options={staffOptions}
               value={staffFilter}
@@ -253,7 +259,7 @@ export const OrdersTable = () => {
               className="!h-12 !w-full"
             />
           </div>
-          <div className="w-[145px] shrink-0">
+          <div className="w-[145px] shrink-0 max-lg:w-full">
             <Select
               options={statusOptions}
               value={statusFilter}

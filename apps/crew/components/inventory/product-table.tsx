@@ -123,7 +123,7 @@ export function ProductTable({
       <div className="space-y-4">
         <div className="overflow-hidden rounded-[8px] border border-gray-100 bg-white shadow-sm">
           <div className="flex flex-wrap items-center gap-2 border-b border-gray-100 p-4">
-            <div className="">
+            <div className="max-lg:w-full">
               <SearchInput
                 placeholder="Search products"
                 value={searchTerm}

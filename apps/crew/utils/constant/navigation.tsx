@@ -397,14 +397,14 @@ export const CREW_NAV_SECTIONS: NavSection[] = [
       },
       {
         key: "leave-request",
-        href: "/crew/staffs/leave-request",
+        href: "/crew/leave-request",
         label: "Leave Requests",
         icon: (color) => <LeaveRequests color={color} />,
         activeIcon: (color) => <LeaveRequests color={color} />,
       },
       {
         key: "staff-issues",
-        href: "/crew/staffs",
+        href: "/crew/staff-issues",
         label: "Staff Issues",
         icon: (color) => <StaffIssues color={color} />,
         activeIcon: (color) => <StaffIssues color={color} />,

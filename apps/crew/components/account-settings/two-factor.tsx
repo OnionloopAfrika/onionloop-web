@@ -4,16 +4,18 @@ import { useState } from "react";
 import { ProfileHeader } from "../profile-header";
 import { Toggle } from "../toggle";
 import Switch from "../ui/switch";
+import Card from "../card";
 
 export function TwoFactor() {
   const [smsEnabled, setSmsEnabled] = useState(true);
   const [appEnabled, setAppEnabled] = useState(false);
 
   return (
-    <div className="p-[24px] rounded-[12px] shadow-[0_0_15px_rgba(0,0,0,0.15)] space-y-[40px] bg-white">
+    <Card className="p-[24px] rounded-[12px] space-y-[40px] ">
       <ProfileHeader
         title="Two-Factor Authentication"
         subtitle="Add an extra layer of security to your account"
+        className="border-b border-b-[#C7C7C7]"
       />
 
       <div className="space-y-[24px]">
@@ -42,6 +44,6 @@ export function TwoFactor() {
           }
         />
       </div>
-    </div>
+    </Card>
   );
 }

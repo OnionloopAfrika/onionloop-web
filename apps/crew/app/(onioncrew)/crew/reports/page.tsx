@@ -1,5 +1,4 @@
-import ReportsPage from "@/components/crew/reports/reports-page";
-import React from "react";
+import ReportsPage from "@/components/reports/reports-page";
 
 export default function page() {
   return (

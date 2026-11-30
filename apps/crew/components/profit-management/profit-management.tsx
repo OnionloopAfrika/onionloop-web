@@ -18,7 +18,7 @@ export default function ProfitManagement() {
         subHeading="Cost vs. selling price per product, units sold, and what's actually driving your margin."
       />
 
-      <div className="grid grid-cols-3 gap-[16px]">
+      <div className="grid grid-cols-3 gap-[16px] max-lg:grid-cols-1">
         <StatCard
           icon={
             <ProfileManagement color="#0D5EBA" className="w-[16px] h-[16px] " />

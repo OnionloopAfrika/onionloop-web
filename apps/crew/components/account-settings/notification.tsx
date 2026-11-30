@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ProfileHeader } from "../profile-header";
 import { Toggle } from "../toggle";
 import Switch from "../ui/switch";
+import Card from "../card";
 
 export function Notification() {
   const [notifications, setNotifications] = useState({
@@ -22,10 +23,11 @@ export function Notification() {
   };
 
   return (
-    <div className="p-[24px] rounded-[12px] shadow-[0_0_15px_rgba(0,0,0,0.15)] space-y-[40px] bg-white">
+    <Card className="p-[24px] rounded-[12px]  space-y-[40px] ">
       <ProfileHeader
         title="Notification"
         subtitle="Choose which alert you receive"
+        className="border-b border-b-[#C7C7C7]"
       />
 
       <div className="space-y-[24px]">
@@ -78,6 +80,6 @@ export function Notification() {
           }
         />
       </div>
-    </div>
+    </Card>
   );
 }

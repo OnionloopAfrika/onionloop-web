@@ -6,6 +6,7 @@ import { ProfileHeader } from "../profile-header";
 import Button from "../ui/button";
 import { Modal } from "../ui/modal";
 import { SignOutIcon } from "../icons/svgs";
+import Card from "../card";
 
 export function MobileSettings() {
   const [open, setOpen] = useState(false);
@@ -15,10 +16,11 @@ export function MobileSettings() {
   }
 
   return (
-    <div className="p-[24px] rounded-[12px] shadow-[0_0_15px_rgba(0,0,0,0.15)] space-y-[40px] bg-white">
+    <Card className="p-[24px] rounded-[12px]  space-y-[40px]">
       <ProfileHeader
         title="Mobile App Settings"
         subtitle="Control the staff app experience"
+        className="border-b border-b-[#C7C7C7]"
       />
 
       <div className="space-y-[24px]">
@@ -79,6 +81,6 @@ export function MobileSettings() {
           </div>
         </div>
       </Modal>
-    </div>
+    </Card>
   );
 }

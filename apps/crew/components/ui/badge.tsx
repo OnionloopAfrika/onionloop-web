@@ -41,7 +41,14 @@ export type BadgeVariant =
   | "transfer_in_review"
   | "transfer_rejected"
   | "transfer_approved"
-  | "transfer_pending";
+  | "transfer_pending"
+  | "on_leave"
+  | "deactivated"
+  | "staff_on_leave"
+  | "staff_active"
+  | "technical"
+  | "support_pending"
+  | "support_resolved";
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
@@ -56,6 +63,14 @@ const variantStyles: Record<BadgeVariant, string> = {
   tier: "bg-[#B5E3C4] px-[10px] font-[500] text-[14px] text-[#024E44]",
   pending: "bg-[#FBE2B7] px-[10px] font-[500] text-[14px] text-[#DD900D]",
   open: "bg-[#FEF6E7] px-[12px] font-[500] text-[14px] text-[#DD900D]",
+  on_leave: "bg-[#FEF6E7] px-[12px] font-[500] text-[14px] text-[#DD900D]",
+  deactivated: "bg-[#98A2B3] px-[12px] font-[500] text-[14px] text-white",
+  technical:
+    "bg-white px-[12px] border border-[#C7C7C7]  font-[400] text-[12px] flex justify-center items-center text-[#6C6C6C] text-[#6C6C6C]",
+  staff_on_leave: "bg-[#DD900D] px-[12px] font-[500] text-[14px] text-white",
+  support_pending: "bg-[#F3A218] px-[12px] font-[500] text-[14px] text-white",
+  support_resolved: "bg-[#0F973D] px-[12px] font-[500] text-[14px] text-white",
+  staff_active: "bg-[#04802E] px-[12px] font-[500] text-[14px] text-white",
   in_review: "bg-[#FEF6E7] px-[12px] font-[500] text-[14px] text-[#DD900D]",
   escalated: "bg-[#FBEAE9] px-[12px] font-[500] text-[14px] text-[#CB1A14]",
   resolved: "bg-[#E7F6EC] px-[12px] font-[500] text-[14px] text-[#04802E]",

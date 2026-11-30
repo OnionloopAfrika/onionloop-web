@@ -3,13 +3,16 @@ import { SUPPORT_HISTORY } from "@/lib/mockdata/support-history";
 import { DownloadIcon } from "../icons/svgs";
 import { ProfileHeader } from "../profile-header";
 import Button from "../ui/button";
+import Badge from "../ui/badge";
+import Card from "../card";
 
 export function SupportHistory() {
   return (
-    <div className="space-y-[40px] p-[24px] rounded-[12px] shadow-[0_0_15px_rgba(0,0,0,0.15)] bg-white">
+    <Card className="space-y-[40px] p-[24px] rounded-[12px]">
       <ProfileHeader
         title="Latest Support History"
         subtitle="Here’s your most recent history"
+        className="border-b border-b-[#C7C7C7]"
         btn={
           <Button variant="outline" size="cashierOutline">
             <span className="flex items-center gap-[10px]">
@@ -43,15 +46,15 @@ export function SupportHistory() {
             </div>
 
             <div className="flex flex-col items-end gap-[20px]">
-              <span
-                className={`px-3 py-1 text-[14px] font-[500] rounded-full ${
+              <Badge
+                variant={
                   item.status === "pending"
-                    ? "bg-[#F3A218] text-white"
-                    : "bg-[#0F973D] text-white"
-                }`}
+                    ? "support_pending"
+                    : "support_resolved"
+                }
               >
                 {item.status}
-              </span>
+              </Badge>
 
               <p className="font-[400] text-[10px] text-[#8A8A8A]">
                 {item.date}
@@ -60,6 +63,6 @@ export function SupportHistory() {
           </div>
         ))}
       </div>
-    </div>
+    </Card>
   );
 }

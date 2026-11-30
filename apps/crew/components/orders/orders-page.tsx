@@ -25,19 +25,19 @@ export const OrdersPage = () => {
           </Card>
 
           <TabsContent value="All">
-            <OrdersTable />
+            <OrdersTable initialStatusFilter="all" />
           </TabsContent>
 
           <TabsContent value="Successful">
-            <OrdersTable />
+            <OrdersTable initialStatusFilter="successful" />
           </TabsContent>
 
           <TabsContent value="Pending">
-            <OrdersTable />
+            <OrdersTable initialStatusFilter="pending" />
           </TabsContent>
 
           <TabsContent value="Failed">
-            <OrdersTable />
+            <OrdersTable initialStatusFilter="failed" />
           </TabsContent>
         </Tabs>
       </div>

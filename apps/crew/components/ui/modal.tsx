@@ -10,6 +10,7 @@ interface ModalProps {
   footer?: React.ReactNode;
   size?: "sm" | "md" | "lg";
   className?: string;
+  overlayClassName?: string;
   className2?: string;
   className3?: string;
   subtitleClass?: string;
@@ -24,6 +25,7 @@ export function Modal({
   footer,
   size = "md",
   className = "",
+  overlayClassName = "",
   className2 = "",
   className3 = "",
   subtitleClass = "",
@@ -46,7 +48,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 min-h-[100vh]"
+      className={`fixed inset-0 z-50 flex min-h-[100vh] items-center justify-center bg-black/50 p-4 ${overlayClassName}`}
       onClick={() => onOpenChange(false)}
     >
       <div
@@ -59,7 +61,7 @@ export function Modal({
       >
         {(title || description) && (
           <div
-            className={`flex-shrink-0 border-b border-gray-200 space-y-[12px] pb-2 space-y-[12px] ${className2}  `}
+            className={`flex-shrink-0  space-y-[12px] pb-2 space-y-[12px] ${className2}  `}
           >
             {title && (
               <h2 className="text-[24px] text-[#131313] font-[600] text-center ">
@@ -79,9 +81,7 @@ export function Modal({
         <div className="flex-1 overflow-auto py-4">{children}</div>
 
         {footer && (
-          <div
-            className={`flex-shrink-0 border-t border-gray-200  bg-white mt-[40px] ${className3}  `}
-          >
+          <div className={`flex-shrink-0   bg-white mt-[40px] ${className3}  `}>
             {footer}
           </div>
         )}
