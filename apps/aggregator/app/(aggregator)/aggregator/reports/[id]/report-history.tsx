@@ -12,6 +12,12 @@ import OnboardingActivationPreview from "@/components/reports/onboarding-activat
 import AccountSettlementPreview from "@/components/reports/account-settlement/account-settlement-preview";
 
 const REPORT_TITLES: Record<string, string> = {
+  "daily-ops-summary": "Daily Ops Summary",
+  "kyc-approval-log": "KYC Approval Log",
+  "merchant-onboarding": "Merchant Onboarding Report",
+  "agent-float-payout": "Agent Float & Payout Report",
+  "aggregator-commission": "Aggregator Commission Report",
+  "dispute-resolution": "Dispute Resolution Log",
   "commission-earnings": "Commission & Earnings Statement",
   "target-bonus": "Target & Bonus Report",
   "network-performance": "Network Performance Report",
