@@ -1,19 +1,20 @@
 import Button from "../ui/button";
 import Input from "../ui/input";
 import { ProfileHeader } from "../profile-header";
+import Card from "../card";
 
 export function PersonalInfo() {
   return (
-    <div className="flex flex-col gap-[40px] p-[24px] rounded-[12px] bg-white  shadow-[0_0_15px_rgba(0,0,0,0.15)]">
+    <Card className="flex flex-col gap-[40px] p-[24px] rounded-[12px]   ">
       <ProfileHeader
         title="Personal Information "
-        className="flex-col md:flex-row gap-4 justify-between items-start border-b-0 pb-[0px]"
+        className="flex-col md:flex-row gap-4 justify-between items-start border-b-[#C7C7C7] pb-[24px] border-b"
         subtitle="Update your name and contact details "
         btn={
           <div className="flex gap-[5px] justify-end">
-            <Button variant="outline" size="md" children="Discard" />
-
-            <Button variant="primary" size="md" children="Save Changes" />
+            <Button variant="outline" size="md" className="whitespace-nowrap">
+              Save Changes
+            </Button>
           </div>
         }
       />
@@ -40,6 +41,6 @@ export function PersonalInfo() {
           />
         </div>
       </div>
-    </div>
+    </Card>
   );
 }

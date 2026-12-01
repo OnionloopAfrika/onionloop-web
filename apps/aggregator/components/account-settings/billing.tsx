@@ -37,7 +37,9 @@ export function Billing() {
               variant="outline"
               size="md"
               onClick={() =>
-                router.push("/profile/account-settings/manage-billing")
+                router.push(
+                  "/aggregator/profile/account-settings/manage-billing",
+                )
               }
             >
               Manage Billing
@@ -46,7 +48,7 @@ export function Billing() {
               variant="outline"
               size="md"
               onClick={() =>
-                router.push("/profile/account-settings/upgrade-plan")
+                router.push("/aggregator/profile/account-settings/upgrade-plan")
               }
             >
               Upgrade Plan

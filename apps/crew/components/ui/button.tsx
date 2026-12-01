@@ -13,7 +13,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     | "scan"
     | "cashierOutline"
     | "cashierSolid"
-    | "cashier_Outline";
+    | "cashier_Outline"
+    | "deactivate";
   size?:
     | "sm"
     | "md"
@@ -63,6 +64,8 @@ const Button: React.FC<ButtonProps> = ({
       "inline-flex items-center justify-center gap-1 border border-[2px] border-[#024E44] rounded-[6px] font-[600] text-[14px] bg-white",
     cashierSolid:
       "bg-primary-color rounded-[6px] font-[600] text-[14px] text-white",
+    deactivate:
+      "bg-[#FBEAE9] rounded-[8px] text-[#CB1A14] font-[500] text-[16px] gap-[10px] ",
   };
 
   const sizes = {

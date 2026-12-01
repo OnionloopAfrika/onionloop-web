@@ -3,7 +3,7 @@
 import DashboardNav from "@/components/layouts/nav-bar";
 import MegaSidebar from "@/components/layouts/mega-sidebar";
 import { usePathname } from "next/navigation";
-import { CREW_NAV_ITEMS } from "@/utils/constant/navigation";
+import { CREW_NAV_ITEMS, CREW_NAV_SECTIONS } from "@/utils/constant/navigation";
 import {
   ProfileIcon,
   SettingsIcon,
@@ -66,16 +66,22 @@ export default function DashboardLayout({
 
   const isAuthPage =
     pathname?.includes("/auth/login") || pathname?.includes("/auth/logout");
+  const isOnboardingPage = pathname?.endsWith("/onboarding") ?? false;
+  const isProfilePage = pathname?.includes("/profile/") ?? false;
 
-  if (isAuthPage) {
+  if (isAuthPage || isOnboardingPage) {
     return <>{children}</>;
   }
 
   return (
-    <div className="flex min-h-screen bg-[#F7F7F7]">
-      <MegaSidebar navItems={CREW_NAV_ITEMS} />
+    <div
+      className={`${isProfilePage ? "h-dvh min-h-0" : "min-h-screen"} flex bg-[#F7F7F7]`}
+    >
+      <MegaSidebar navSections={CREW_NAV_SECTIONS} />
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div
+        className={`flex min-w-0 flex-1 flex-col ${isProfilePage ? "min-h-0" : ""}`}
+      >
         <DashboardNav
           businessName="Yetty Mama Lounge"
           userName="Margaret Ade"
@@ -83,11 +89,14 @@ export default function DashboardLayout({
           messageCount={1}
           notificationCount={4}
           navItems={CREW_NAV_ITEMS}
+          navSections={CREW_NAV_SECTIONS}
           showLogo={true}
           productNav={productNav}
         />
 
-        <main className="flex-1 p-4 md:p-6 overflow-y-auto overflow-x-hidden">
+        <main
+          className={`${isProfilePage ? "flex min-h-0 flex-1 flex-col overflow-hidden" : "flex-1 overflow-y-auto"} overflow-x-hidden p-4 md:p-6`}
+        >
           {children}
         </main>
       </div>

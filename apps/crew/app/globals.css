@@ -11,8 +11,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-poppins);
+  --font-mono: var(--font-poppins);
   --color-primary-color: var(--primary-color);
   --color-danger: var(--danger);
   --color-light: var(--light);
@@ -37,12 +37,102 @@ body {
   font-family: var(--font-poppins), system-ui, sans-serif;
 }
 
+.reference-table {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.reference-table-header .reference-table-row {
+  /* background-color: #f9fafb !important; */
+  background-color: #f7f7f7 !important;
+
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.reference-table-head {
+  height: 81.82px !important;
+  padding: 10px 15px !important;
+  color: #6c6c6c !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+  text-align: left !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+}
+
+.reference-table-body .reference-table-row {
+  border-bottom: 1px solid #c7c7c7 !important;
+}
+
+.reference-table-body .reference-table-row:last-child {
+  border-bottom: none !important;
+}
+
+.reference-table-row {
+  transition: background-color 150ms ease;
+}
+
+.reference-table-row:hover {
+  background-color: #f9fafb;
+}
+
+.reference-table-row[data-interactive="true"] {
+  cursor: pointer;
+}
+
+.reference-table-cell {
+  height: 81.82px !important;
+  padding: 16px 24px !important;
+  color: #6c6c6c !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  white-space: nowrap !important;
+}
+
+.reference-table-cell[data-empty="true"] {
+  height: 200px !important;
+  text-align: center !important;
+  font-weight: 500 !important;
+}
+
+.reference-table--compact .reference-table-head {
+  height: 56px !important;
+  padding: 10px 12px !important;
+  font-size: 12px !important;
+}
+
+.reference-table--compact .reference-table-cell {
+  height: 56px !important;
+  padding: 12px !important;
+  font-size: 11px !important;
+}
+
+.reference-table--compact .reference-table-cell[data-empty="true"] {
+  height: 120px !important;
+}
+
+@media (max-width: 1023px) {
+  .reference-table .reference-table-head,
+  .reference-table .reference-table-cell,
+  .reference-table--compact .reference-table-head,
+  .reference-table--compact .reference-table-cell {
+    height: auto !important;
+    padding: 12px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}
+
 ::-webkit-scrollbar {
   display: none;
 }
 
 /* In your global CSS file */
-.recharts-wrapper, .recharts-surface {
+.recharts-wrapper,
+.recharts-surface {
   outline: none !important;
 }
 

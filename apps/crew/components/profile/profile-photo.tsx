@@ -1,9 +1,10 @@
-"use client"
+"use client";
 
 import { useState, useRef, ChangeEvent } from "react";
 import Image from "next/image";
 import { ProfileHeader } from "../profile-header";
 import Button from "../ui/button";
+import Card from "../card";
 
 export function ProfilePhoto() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -22,7 +23,7 @@ export function ProfilePhoto() {
   };
 
   return (
-    <div className="space-y-[40px] p-[24px] shadow-[0_0_15px_rgba(0,0,0,0.15)] rounded-[12px]">
+    <Card className="space-y-[40px] p-[24px]  rounded-[12px]">
       <ProfileHeader
         title="Profile Photo"
         subtitle="Your avatar across the platform"
@@ -61,6 +62,6 @@ export function ProfilePhoto() {
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }
