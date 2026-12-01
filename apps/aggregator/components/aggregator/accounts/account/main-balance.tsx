@@ -133,9 +133,7 @@ function parseFilterDate(dateStr: string): Date {
 export default function MainBalance() {
   const [typeFilter, setTypeFilter] = useState("");
   const [dateFilter, setDateFilter] = useState("08-05-2026");
-  const [selectedDate, setSelectedDate] = useState<Date>(
-    new Date(2026, 4, 8),
-  );
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date(2026, 4, 8));
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const datePickerRef = useRef<HTMLDivElement>(null);
 
@@ -210,19 +208,21 @@ export default function MainBalance() {
 
   return (
     <div className="w-full bg-white rounded-[12px] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] font-sans">
-      <div className="flex flex-col md:flex-row md:items-center gap-3 p-4 w-fit max-lg:w-full">
-        <Select
-          value={typeFilter}
-          onValueChange={setTypeFilter}
-          options={[
-            { value: "all", label: "All Transaction Types" },
-            { value: "credit", label: "Credit" },
-            { value: "debit", label: "Debit" },
-          ]}
-          placeholder="All Transaction Types"
-        />
+      <div className="flex flex-col gap-3 p-4 lg:flex-row">
+        <div className="w-full lg:w-[200px]">
+          <Select
+            value={typeFilter}
+            onValueChange={setTypeFilter}
+            options={[
+              { value: "all", label: "All Transaction Types" },
+              { value: "credit", label: "Credit" },
+              { value: "debit", label: "Debit" },
+            ]}
+            placeholder="All Transaction Types"
+          />
+        </div>
 
-        <div ref={datePickerRef} className="relative w-full md:w-[200px]">
+        <div ref={datePickerRef} className="relative w-full lg:w-[200px]">
           <button
             type="button"
             aria-label="Select balance date"

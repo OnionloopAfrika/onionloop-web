@@ -74,7 +74,7 @@ function ConsentCheckbox({
   children: ReactNode;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-[8px] text-[12px] leading-[18px] text-[#363636] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#04907E]">
+    <label className="flex cursor-pointer items-start gap-[8px] text-[12px] leading-[18px] text-[#363636] ">
       <input
         type="checkbox"
         checked={checked}

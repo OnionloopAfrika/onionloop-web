@@ -26,6 +26,7 @@ interface SearchBarProps {
   datePlaceholder?: string;
   onDateChange?: (value: string) => void;
   showingText?: string;
+  mobileFullWidth?: boolean;
   categories?: string[];
   products?: MenuItem[];
   onProductClick?: (product: MenuItem) => void;
@@ -45,15 +46,20 @@ export default function SearchBar({
   datePlaceholder = "Select an option",
   onDateChange,
   showingText,
+  mobileFullWidth = false,
   categories,
   products,
   onProductClick,
   onCategoryClick,
 }: SearchBarProps) {
   return (
-    <div className="p-[24px] flex flex-col md:flex-row justify-between items-start md:items-center gap-[9px] border-b border-gray-100 w-full">
-      <div className="w-full flex flex-col md:flex-row md:items-center  items-start gap-[16px]  ">
-        <div className="">
+    <div
+      className={`p-[24px] flex flex-col ${mobileFullWidth ? "lg:flex-row" : "md:flex-row"} justify-between items-start md:items-center gap-[9px] border-b border-gray-100 w-full`}
+    >
+      <div
+        className={`w-full flex flex-col ${mobileFullWidth ? "lg:flex-row" : "md:flex-row"} md:items-center items-start gap-[16px]`}
+      >
+        <div className={mobileFullWidth ? "max-lg:w-full" : ""}>
           <SearchInput
             placeholder={searchPlaceholder}
             value={searchValue}
@@ -62,10 +68,13 @@ export default function SearchBar({
             products={products}
             onProductClick={onProductClick}
             onCategoryClick={onCategoryClick}
+            className={mobileFullWidth ? "!max-lg:max-w-full" : ""}
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-[12px]  max-lg:grid-cols-1">
+        <div
+          className={`grid grid-cols-2 gap-[12px] max-lg:grid-cols-1 ${mobileFullWidth ? "max-lg:w-full" : ""}`}
+        >
           <Select
             options={statusOptions}
             value={statusValue}

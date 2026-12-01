@@ -152,7 +152,7 @@ export function BusinessOwner({ onAddBusiness }: BusinessOwnerProps) {
 
       <div className="w-full bg-white font-sans rounded-[12px] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
         <div className="flex flex-col md:flex-row md:items-center justify-between p-4 gap-4">
-          <div className="flex flex-wrap items-center gap-3 w-full flex-1">
+          <div className="flex flex-wrap items-center gap-3 w-full flex-1 max-lg:grid max-lg:grid-cols-1">
             <div className="relative ">
               <SearchInput
                 value={searchQuery}

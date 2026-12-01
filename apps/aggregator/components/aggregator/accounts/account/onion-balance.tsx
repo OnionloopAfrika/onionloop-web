@@ -161,7 +161,7 @@ export function OnionBalance() {
   return (
     <>
       <div className="w-full bg-white rounded-[12px] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] font-sans">
-        <div className="flex items-center gap-3 max-lg:flex-col w-fit p-4">
+        <div className="flex items-center gap-3 max-lg:flex-col max-lg:w-full w-fit p-4">
           <SearchInput
             value={searchQuery}
             onChange={(value) => {
@@ -173,6 +173,7 @@ export function OnionBalance() {
             employees={[]}
             chats={[]}
             placeholder="Search business name"
+            className="!max-lg:max-w-full"
           />
 
           <Select

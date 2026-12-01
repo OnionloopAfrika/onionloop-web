@@ -139,7 +139,7 @@ export default function VerifyYourIdentity({
             options={idTypeOptions}
             value={idType}
             onValueChange={setIdType}
-            className="!h-[42px] !w-full !rounded-[6px] !border-[#C7C7C7] !text-[#363636]"
+            className=" !w-full !rounded-[6px] !border-[#C7C7C7] !text-[#363636]"
           />
           <Input label="ID Number" placeholder="e.g. A12345678" />
         </div>
@@ -188,7 +188,7 @@ export default function VerifyYourIdentity({
           options={stateOptions}
           value={state}
           onValueChange={setState}
-          className="!h-[42px] !w-full !rounded-[6px] !border-[#C7C7C7] !text-[#363636]"
+          className=" !w-full !rounded-[6px] !border-[#C7C7C7] !text-[#363636]"
         />
       </div>
 
