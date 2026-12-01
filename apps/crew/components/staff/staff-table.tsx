@@ -251,9 +251,9 @@ export default function StaffTable() {
   }, [query, selectedDate, statusFilter]);
 
   return (
-    <section className="overflow-hidden rounded-[8px]">
-      <div className="flex flex-wrap items-center gap-[8px] p-[16px]">
-        <div className="relative  max-w-full">
+    <section className="overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-sm">
+      <div className="flex flex-wrap items-center gap-[8px] p-[16px] max-lg:grid max-lg:grid-cols-1">
+        <div className="">
           <SearchInput
             placeholder="Search byEmployee..."
             value={query}
@@ -261,13 +261,13 @@ export default function StaffTable() {
           />
         </div>
 
-        <div className="relative w-[126px]">
+        <div className="relative w-[134px] max-lg:w-full">
           <Input
             type="text"
             aria-label="Filter staff sales by date"
             value={selectedDate ? formatDateInput(selectedDate) : ""}
             placeholder="08-06-2026"
-            className="!border !bg-[#f7f7f7] !border-[#E5E7EB] text-[#A8A8A8] placeholder:text-[#A8A8A8]"
+            className="!border !bg-[#f7f7f7] !border-[#E5E7EB]"
             readOnly
             icon={
               <button
@@ -275,9 +275,9 @@ export default function StaffTable() {
                 aria-label="Open staff date calendar"
                 aria-expanded={isCalendarOpen}
                 onClick={() => setIsCalendarOpen((isOpen) => !isOpen)}
-                className="flex items-center "
+                className="flex items-center text-[#8A8A8A]"
               >
-                <CalendarIcon className="h-[16px] w-[16px]" />
+                <CalendarIcon className="h-4 w-4" />
               </button>
             }
           />
@@ -299,6 +299,7 @@ export default function StaffTable() {
             options={statusOptions}
             value={statusFilter}
             onValueChange={setStatusFilter}
+            placeholder="Status: All"
           />
         </div>
 
@@ -317,7 +318,7 @@ export default function StaffTable() {
         <StaffGrid staff={filteredGridStaff} />
       ) : (
         <div className="w-full overflow-x-auto">
-          <Table style={{ minWidth: "760px", tableLayout: "fixed" }}>
+          <Table style={{ minWidth: "900px", tableLayout: "fixed" }}>
             <TableHeader>
               <TableRow>
                 <TableHead style={{ width: "17%" }}>Staff</TableHead>

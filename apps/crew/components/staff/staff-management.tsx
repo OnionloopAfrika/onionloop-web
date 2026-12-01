@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useCallback, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Header from "../layouts/header";
 import StaffTable from "./staff-table";
 import { Modal } from "../ui/modal";
@@ -9,9 +10,41 @@ import Input from "../ui/input";
 import Select from "../ui/select";
 import { VerifyIcon } from "../icons/svgs";
 
-export default function StaffManagement() {
-  const [newStaff, setNewStaff] = useState(false);
+// URL contract: ?action=add-staff opens the "Invite New Staff" modal
+const ACTION_PARAM = "action";
+const ADD_STAFF_ACTION = "add-staff";
+
+function StaffManagementContent() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
   const [staffAdded, setStaffAdded] = useState(false);
+
+  // Modal state lives in the URL, so copy/paste, refresh and back/forward all work
+  const newStaff = searchParams.get(ACTION_PARAM) === ADD_STAFF_ACTION;
+
+  const setNewStaff = useCallback(
+    (nextOpen: boolean) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (nextOpen) {
+        params.set(ACTION_PARAM, ADD_STAFF_ACTION);
+      } else {
+        params.delete(ACTION_PARAM);
+      }
+      const query = params.toString();
+      const url = query ? `${pathname}?${query}` : pathname;
+
+      if (nextOpen) {
+        // push: browser back button closes the modal
+        router.push(url, { scroll: false });
+      } else {
+        // replace: closing doesn't leave a stale "open" entry behind
+        router.replace(url, { scroll: false });
+      }
+    },
+    [pathname, router, searchParams],
+  );
 
   const handleAddStaff = () => {
     setNewStaff(false);
@@ -113,5 +146,14 @@ export default function StaffManagement() {
         </div>
       </Modal>
     </div>
+  );
+}
+
+// useSearchParams requires a Suspense boundary in the App Router
+export default function StaffManagement() {
+  return (
+    <Suspense fallback={null}>
+      <StaffManagementContent />
+    </Suspense>
   );
 }

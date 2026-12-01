@@ -289,7 +289,7 @@ export default function AllLeaveRequest({
       </div>
 
       <div className="relative z-0 w-full overflow-x-auto">
-        <Table style={{ minWidth: "950px", tableLayout: "fixed" }}>
+        <Table style={{ minWidth: "980px", tableLayout: "fixed" }}>
           <TableHeader>
             <TableRow>
               <TableHead style={{ width: "17%" }}>Staff</TableHead>
