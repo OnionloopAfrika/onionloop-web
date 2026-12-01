@@ -320,7 +320,7 @@ export default function TransactionTable({
         </div>
 
         <div className="overflow-x-auto">
-          <Table style={{ minWidth: "850px" }}>
+          <Table style={{ minWidth: "900px" }}>
             <TableHeader>
               <TableRow>
                 <TableHead>TXN ID</TableHead>
