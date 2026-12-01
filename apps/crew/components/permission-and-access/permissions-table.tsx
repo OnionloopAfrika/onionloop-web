@@ -1,19 +1,59 @@
 "use client";
-import React from "react";
 import { useState } from "react";
 import { DeleteIcon, EditIcon } from "../icons/svgs";
 import { SearchInput } from "../ui/search-input";
+import Badge, { type BadgeVariant } from "../ui/badge";
+import Button from "../ui/button";
+import { Modal } from "../ui/modal";
+import Select from "../ui/select";
+import Table, {
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../ui/table";
+
+type AccessLevel = "Full Access" | "Limited Access" | "No Access";
 
 interface Employee {
   id: string;
   name: string;
   role: string;
   avatarUrl: string;
-  viewDashboard: "Full Access" | "Limited Access" | "No Access";
-  processSales: "Full Access" | "Limited Access" | "No Access";
-  issueRefunds: "Full Access" | "Limited Access" | "No Access";
-  viewReports: "Full Access" | "Limited Access" | "No Access";
+  viewDashboard: AccessLevel;
+  processSales: AccessLevel;
+  issueRefunds: AccessLevel;
+  viewReports: AccessLevel;
 }
+
+type PermissionKey = keyof Pick<
+  Employee,
+  "viewDashboard" | "processSales" | "issueRefunds" | "viewReports"
+>;
+type EmployeePermissions = Pick<Employee, PermissionKey>;
+
+const accessBadgeVariants: Record<AccessLevel, BadgeVariant> = {
+  "Full Access": "active",
+  "Limited Access": "open",
+  "No Access": "suspended",
+};
+
+const accessLevels: AccessLevel[] = [
+  "Full Access",
+  "Limited Access",
+  "No Access",
+];
+const accessLevelSet = new Set<string>(accessLevels);
+const isAccessLevel = (value: string): value is AccessLevel =>
+  accessLevelSet.has(value);
+
+const permissionFields: { key: PermissionKey; label: string }[] = [
+  { key: "viewDashboard", label: "View Dashboard" },
+  { key: "processSales", label: "Process Sales" },
+  { key: "issueRefunds", label: "Issue Refunds" },
+  { key: "viewReports", label: "View Reports" },
+];
 
 const mockEmployees: Employee[] = [
   {
@@ -60,35 +100,61 @@ const mockEmployees: Employee[] = [
 
 export function PermissionsTable() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [employees, setEmployees] = useState(mockEmployees);
+  const [employeeToEdit, setEmployeeToEdit] = useState<Employee | null>(null);
+  const [editingPermissions, setEditingPermissions] =
+    useState<EmployeePermissions | null>(null);
+  const [employeeToDelete, setEmployeeToDelete] = useState<Employee | null>(
+    null,
+  );
 
-  const getAccessBadge = (access: string) => {
-    if (access === "Full Access") {
-      return (
-        <span className="py-[4px] px-[12px] rounded-full text-[14px] font-medium bg-[#E7F6EC] text-[#04802E] whitespace-nowrap">
-          Full Access
-        </span>
-      );
-    }
-    if (access === "Limited Access") {
-      return (
-        <span className="py-[4px] px-[12px] rounded-full text-[14px] font-medium bg-[#FEF6E7] text-[#DD900D] whitespace-nowrap">
-          Limited Access
-        </span>
-      );
-    }
-    return (
-      <span className="py-[4px] px-[12px] rounded-full text-[14px] font-medium bg-[#FBEAE9] text-[#CB1A14] whitespace-nowrap">
-        No Access
-      </span>
-    );
-  };
-
-  const filteredEmployees = mockEmployees.filter((emp) =>
+  const filteredEmployees = employees.filter((emp) =>
     emp.name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
-  const handleEmployeeClick = (employee: any) => {
+  const handleEmployeeClick = (employee: { name: string }) => {
     setSearchQuery(employee.name);
+  };
+
+  const openEditModal = (employee: Employee) => {
+    setEmployeeToEdit(employee);
+    setEditingPermissions({
+      viewDashboard: employee.viewDashboard,
+      processSales: employee.processSales,
+      issueRefunds: employee.issueRefunds,
+      viewReports: employee.viewReports,
+    });
+  };
+
+  const updateEditingPermission = (key: PermissionKey, value: string) => {
+    if (!isAccessLevel(value)) return;
+
+    setEditingPermissions((current) =>
+      current ? { ...current, [key]: value } : current,
+    );
+  };
+
+  const savePermissions = () => {
+    if (!employeeToEdit || !editingPermissions) return;
+
+    setEmployees((current) =>
+      current.map((employee) =>
+        employee.id === employeeToEdit.id
+          ? { ...employee, ...editingPermissions }
+          : employee,
+      ),
+    );
+    setEmployeeToEdit(null);
+    setEditingPermissions(null);
+  };
+
+  const deleteEmployee = () => {
+    if (!employeeToDelete) return;
+
+    setEmployees((current) =>
+      current.filter((employee) => employee.id !== employeeToDelete.id),
+    );
+    setEmployeeToDelete(null);
   };
 
   return (
@@ -101,45 +167,30 @@ export function PermissionsTable() {
             onChange={setSearchQuery}
             categories={[]}
             products={[]}
-            employees={mockEmployees}
+            employees={employees}
             onEmployeeClick={handleEmployeeClick}
           />
         </div>
       </div>
 
       <div className="w-full overflow-x-auto">
-        <table className="w-full text-left border-collapse table-auto">
-          <thead>
-            <tr className="bg-[#F9FAFB] border-b border-gray-100">
-              <th className="px-6 py-5 w-14"></th>{" "}
-              <th className="px-6 py-5 text-[14px] font-semibold text-[#6C6C6C] whitespace-nowrap">
-                Employees
-              </th>
-              <th className="px-6 py-5 text-[14px] font-semibold text-[#6C6C6C] whitespace-nowrap">
-                Role
-              </th>
-              <th className="px-6 py-5 text-[14px] font-semibold text-[#6C6C6C] whitespace-nowrap">
-                View Dashboard
-              </th>
-              <th className="px-6 py-5 text-[14px] font-semibold text-[#6C6C6C] whitespace-nowrap">
-                Process Sales
-              </th>
-              <th className="px-6 py-5 text-[14px] font-semibold text-[#6C6C6C] whitespace-nowrap">
-                Issue Refunds
-              </th>
-              <th className="px-6 py-5 text-[14px] font-semibold text-[#6C6C6C] whitespace-nowrap">
-                View Reports
-              </th>
-              <th className="px-6 py-5 text-[14px] font-semibold text-[#6C6C6C] whitespace-nowrap"></th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100">
+        <Table style={{ minWidth: "1200px", tableLayout: "fixed" }}>
+          <TableHeader>
+            <TableRow>
+              <TableHead style={{ width: "5%" }} aria-label="Avatar" />
+              <TableHead style={{ width: "16%" }}>Employees</TableHead>
+              <TableHead style={{ width: "15%" }}>Role</TableHead>
+              <TableHead style={{ width: "13%" }}>View Dashboard</TableHead>
+              <TableHead style={{ width: "13%" }}>Process Sales</TableHead>
+              <TableHead style={{ width: "13%" }}>Issue Refunds</TableHead>
+              <TableHead style={{ width: "13%" }}>View Reports</TableHead>
+              <TableHead style={{ width: "12%" }} aria-label="Actions" />
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {filteredEmployees.map((emp) => (
-              <tr
-                key={emp.id}
-                className="hover:bg-gray-50/50 transition-colors"
-              >
-                <td className="px-6 py-5">
+              <TableRow key={emp.id}>
+                <TableCell>
                   <div className="w-[32px] h-[32px] rounded-full overflow-hidden shrink-0">
                     <img
                       src={emp.avatarUrl}
@@ -147,47 +198,138 @@ export function PermissionsTable() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                </td>
+                </TableCell>
 
-                <td className="px-6 py-5">
-                  <span className="text-[14px] text-[#363636] font-medium">
-                    {emp.name}
-                  </span>
-                </td>
+                <TableCell>{emp.name}</TableCell>
 
-                <td className="px-6 py-5 text-[14px] text-[#6C6C6C] font-normal whitespace-nowrap">
-                  {emp.role}
-                </td>
-                <td className="px-6 py-5 whitespace-nowrap">
-                  {getAccessBadge(emp.viewDashboard)}
-                </td>
-                <td className="px-6 py-5 whitespace-nowrap">
-                  {getAccessBadge(emp.processSales)}
-                </td>
-                <td className="px-6 py-5 whitespace-nowrap">
-                  {getAccessBadge(emp.issueRefunds)}
-                </td>
-                <td className="px-6 py-5 whitespace-nowrap">
-                  {getAccessBadge(emp.viewReports)}
-                </td>
-                <td className="px-6 py-5 whitespace-nowrap">
-                  <div className="flex items-center justify-between w-full gap-4">
-                    <button className="text-[#04907E] transition-colors flex items-center gap-[12px]">
-                      <EditIcon />{" "}
-                      <span className="font-[500] text-[14px] text-[#04907E]">
+                <TableCell>{emp.role}</TableCell>
+                {permissionFields.map(({ key }) => {
+                  const access = emp[key];
+                  return (
+                    <TableCell key={`${emp.id}-${key}`}>
+                      <Badge
+                        variant={accessBadgeVariants[access]}
+                        className="whitespace-nowrap"
+                      >
+                        {access}
+                      </Badge>
+                    </TableCell>
+                  );
+                })}
+                <TableCell>
+                  <div className="flex items-center justify-between gap-4">
+                    <button
+                      type="button"
+                      aria-label={`Edit ${emp.name} permissions`}
+                      className="flex items-center gap-[12px] text-[#04907E] transition-colors"
+                      onClick={() => openEditModal(emp)}
+                    >
+                      <EditIcon />
+                      <span className="text-[14px] font-[500] text-[#04907E]">
                         Edit
                       </span>
                     </button>
-                    <button className="text-[#C62828] transition-colors">
+                    <button
+                      type="button"
+                      aria-label={`Delete ${emp.name}`}
+                      className="text-[#C62828] transition-colors"
+                      onClick={() => setEmployeeToDelete(emp)}
+                    >
                       <DeleteIcon />
                     </button>
                   </div>
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+            {filteredEmployees.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={8}>
+                  No employees match your search.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
       </div>
+
+      <Modal
+        open={employeeToEdit !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setEmployeeToEdit(null);
+            setEditingPermissions(null);
+          }
+        }}
+        title="Edit Permissions"
+        description={employeeToEdit?.name}
+        className="!max-w-[720px]"
+      >
+        <div className="space-y-6">
+          {permissionFields.map(({ key, label }) => (
+            <label key={key} className="block space-y-2">
+              <span className="text-[14px] font-[500] text-[#363636]">
+                {label}
+              </span>
+              <Select
+                options={accessLevels.map((level) => ({
+                  value: level,
+                  label: level,
+                }))}
+                value={editingPermissions?.[key] ?? ""}
+                onValueChange={(value) => updateEditingPermission(key, value)}
+                className="!w-full"
+              />
+            </label>
+          ))}
+          <div className="flex justify-end gap-3 pt-2">
+            <Button
+              variant="secondary"
+              size="md"
+              onClick={() => {
+                setEmployeeToEdit(null);
+                setEditingPermissions(null);
+              }}
+            >
+              Cancel
+            </Button>
+            <Button size="md" onClick={savePermissions}>
+              Save Changes
+            </Button>
+          </div>
+        </div>
+      </Modal>
+
+      <Modal
+        open={employeeToDelete !== null}
+        onOpenChange={(open) => {
+          if (!open) setEmployeeToDelete(null);
+        }}
+        className="!max-w-[480px]"
+      >
+        <div className="space-y-8 text-center">
+          <div className="space-y-3">
+            <DeleteIcon className="w-[40px] h-[40px] text-[#CB1A14] mx-auto" />
+            <h2 className="text-[24px] font-[600] text-[#CB1A14]">
+              Delete employee permissions?
+            </h2>
+            <p className="text-[16px] text-[#6C6C6C]">
+              This will remove {employeeToDelete?.name} from the permissions
+              list.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <Button
+              variant="secondary"
+              onClick={() => setEmployeeToDelete(null)}
+            >
+              Cancel
+            </Button>
+            <Button variant="danger" onClick={deleteEmployee}>
+              Delete
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

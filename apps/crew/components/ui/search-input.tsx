@@ -101,7 +101,7 @@ export function SearchInput({
           className={`
             flex h-12 w-full rounded-[6px] border bg-[#f7f7f7] border-[#E5E7EB]
             pl-12 pr-4 font-[500] text-[14px] text-[#131313] !max-lg:min-w-full
-            placeholder:font-[500] placeholder:text-[12px] placeholder:text-[#8A8A8A] min-w-[350px] max-w-[350px]
+            placeholder:font-[500] placeholder:text-[12px] placeholder:text-[#8A8A8A] min-w-[350px] max-w-[350px] max-lg:min-w-full max-lg:max-w-full
             focus:outline-none 
             ${className}
           `}

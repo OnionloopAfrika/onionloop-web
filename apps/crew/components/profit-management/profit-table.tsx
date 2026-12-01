@@ -199,7 +199,7 @@ export default function ProfitTable() {
 
   return (
     <div className="rounded-[8px] border border-gray-100 bg-white shadow-sm">
-      <div className="flex flex-nowrap items-center gap-2 border-b border-gray-100 p-4">
+      <div className="flex flex-nowrap items-center gap-2 border-b border-gray-100 p-4  max-lg:grid max-lg:grid-cols-1  ">
         <div className=" shrink-0">
           <SearchInput
             placeholder="Search products"
@@ -209,7 +209,7 @@ export default function ProfitTable() {
           />
         </div>
 
-        <div className="relative w-[116px] shrink-0">
+        <div className="relative w-[116px] max-lg:w-full shrink-0">
           <Input
             type="text"
             aria-label="Filter profit by date"

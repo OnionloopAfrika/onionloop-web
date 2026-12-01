@@ -1,7 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarIcon } from "@/components/icons/svgs";
+import {
+  CalendarIcon,
+  CopyIcon,
+  RefundIcon,
+  TransactionFailed,
+  TransactionPending,
+  TransactionSuccessful,
+} from "@/components/icons/svgs";
 import Badge, { type BadgeVariant } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
 import Input from "@/components/ui/input";
@@ -15,7 +22,10 @@ import Table, {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useRouter } from "next/navigation";
+import { Modal } from "../ui/modal";
+import Button from "../ui/button";
+import { OrderInfo } from "../cashier/order-details";
+import Image from "next/image";
 
 type PaymentMethod = "Scan to Pay" | "Cash" | "Bank Transfer";
 type TransactionStatus = "successful" | "pending" | "refunded" | "failed";
@@ -171,6 +181,23 @@ const formatDateInput = (date: string) => {
   return `${day}-${month}-${year}`;
 };
 
+const formatTransactionAmount = (amount: string) => {
+  const numericAmount = Number(amount.replace(/[^\d.-]/g, ""));
+  if (!Number.isFinite(numericAmount)) return amount;
+
+  const sign = amount.trim().startsWith("+")
+    ? "+"
+    : numericAmount < 0
+      ? "-"
+      : "";
+  const formattedAmount = new Intl.NumberFormat("en-NG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(Math.abs(numericAmount));
+
+  return `${sign}₦${formattedAmount}`;
+};
+
 interface TransactionTableProps {
   paymentMethodFilter?: PaymentMethod;
 }
@@ -178,6 +205,9 @@ interface TransactionTableProps {
 export default function TransactionTable({
   paymentMethodFilter,
 }: TransactionTableProps) {
+  const [details, setDetails] = useState(false);
+  const [selectedTransaction, setSelectedTransaction] =
+    useState<Transaction | null>(null);
   const [search, setSearch] = useState("");
   const [date, setDate] = useState("2026-05-08");
   const [paymentMethod, setPaymentMethod] = useState("all");
@@ -207,12 +237,10 @@ export default function TransactionTable({
     currentPage * pageSize,
   );
 
-  const router = useRouter();
-
   return (
     <div className="space-y-4">
       <div className="rounded-[8px] border border-[#E5E7EB] bg-white">
-        <div className="flex flex-wrap items-center gap-[8px] border-b border-[#E5E7EB] p-[16px]">
+        <div className="flex flex-wrap items-center gap-[8px] border-b border-[#E5E7EB] p-[16px] max-lg:grid max-lg:grid-cols-1">
           <div className=" shrink-0">
             <SearchInput
               placeholder="Search products"
@@ -225,7 +253,7 @@ export default function TransactionTable({
             />
           </div>
 
-          <div className="relative w-[114px] shrink-0">
+          <div className="relative w-[114px] max-lg:w-full shrink-0">
             <Input
               type="text"
               aria-label="Filter transactions from date"
@@ -307,9 +335,10 @@ export default function TransactionTable({
             <TableBody>
               {paginatedTransactions.map((transaction, index) => (
                 <TableRow
-                  onClick={() =>
-                    router.push(`/crew/transactions/${transaction.orderId}`)
-                  }
+                  onClick={() => {
+                    setSelectedTransaction(transaction);
+                    setDetails(true);
+                  }}
                   key={`${transaction.transactionId}-${index}`}
                 >
                   <TableCell>{transaction.transactionId}</TableCell>
@@ -346,6 +375,155 @@ export default function TransactionTable({
         itemLabel="transactions"
         onPageChange={setCurrentPage}
       />
+
+      <Modal
+        title="Transaction Details"
+        description="They will receive an invite to download the onionloop staff app"
+        open={details}
+        onOpenChange={setDetails}
+        className2="border-b-0"
+        className3="border-t-0"
+        footer={
+          <div className="grid grid-cols-2 gap-[16px]">
+            <Button variant="secondary" onClick={() => setDetails(false)}>
+              Cancel
+            </Button>
+            <Button variant="danger">Report Transaction </Button>
+          </div>
+        }
+      >
+        {selectedTransaction && (
+          <>
+            <div className="space-y-[40px]">
+              <div className="flex flex-col items-center gap-[20px] pb-[24px] border-b border-b-[#C7C7C7]">
+                <div className=" flex justify-center items-center">
+                  <Image
+                    src={"/icons/onionloop.svg"}
+                    width={32}
+                    height={32}
+                    alt="onionloop-logo"
+                    className="z-1"
+                  />
+
+                  <Image
+                    src={"/icons/moniepoint.svg"}
+                    width={32}
+                    height={32}
+                    alt="moniepoint-logo"
+                    className="translate-x-[-5px]"
+                  />
+                </div>
+
+                <div className="space-y-[6px] text-center">
+                  <p className="font-semibold text-[24px] text-[#363636]">
+                    {formatTransactionAmount(selectedTransaction.amount)}
+                  </p>
+
+                  <p className="font-[400] text-[14px] text-[#6C6C6C]">
+                    {selectedTransaction.staff}
+                  </p>
+
+                  <span className="p-[10px] mx-auto w-fit min-h-[32.81px] flex justify-center items-center gap-[6px] rounded-full border border-[#C7C7C7] font-[400] text-[10.81px] text-[#6C6C6C]">
+                    {selectedTransaction.status === "successful" && (
+                      <>
+                        <TransactionSuccessful />
+                        <span>Successful</span>
+                      </>
+                    )}
+                    {selectedTransaction.status === "pending" && (
+                      <>
+                        <TransactionPending />
+                        <span>Pending</span>
+                      </>
+                    )}
+                    {selectedTransaction.status === "failed" && (
+                      <>
+                        <TransactionFailed />
+                        <span>Failed</span>
+                      </>
+                    )}
+                    {selectedTransaction.status === "refunded" && (
+                      <>
+                        <RefundIcon />
+                        <span>Refunded</span>
+                      </>
+                    )}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-[16px] mt-[40px]">
+              <p className="font-[500] text-[16px] text-[#6C6C6C]">
+                Transaction Details
+              </p>
+
+              <div className="space-y-[24px] ">
+                <OrderInfo
+                  title="From:"
+                  value={
+                    <div className="flex items-center gap-[6px]">
+                      <Image
+                        src={"/icons/onionloop.svg"}
+                        height={18}
+                        width={18}
+                        alt="Onionloop"
+                      />
+                      Onionloop
+                    </div>
+                  }
+                />
+
+                <OrderInfo
+                  title="To:"
+                  value={
+                    <div className="flex items-center gap-[6px]">
+                      <Image
+                        src={"/icons/moniepoint.svg"}
+                        height={18}
+                        width={18}
+                        alt="Moniepoint MFB"
+                      />
+                      Moniepoint MFB
+                    </div>
+                  }
+                />
+
+                <OrderInfo
+                  title="Date:"
+                  value={selectedTransaction.dateLabel}
+                />
+
+                <OrderInfo
+                  title="Amount:"
+                  value={formatTransactionAmount(selectedTransaction.amount)}
+                />
+
+                <OrderInfo title="Staff:" value={selectedTransaction.staff} />
+
+                <OrderInfo
+                  title="Order ID:"
+                  value={selectedTransaction.orderId}
+                />
+
+                <OrderInfo
+                  title="Payment Method:"
+                  value={selectedTransaction.paymentMethod}
+                />
+
+                <OrderInfo
+                  title="Transaction ID:"
+                  value={
+                    <span className="flex items-center gap-[8px] font-[500] text-[16px] text-[#363636]">
+                      {selectedTransaction.transactionId} <CopyIcon />
+                    </span>
+                  }
+                />
+              </div>
+            </div>
+          </>
+        )}
+      </Modal>
     </div>
   );
 }

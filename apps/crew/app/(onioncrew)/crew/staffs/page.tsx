@@ -1,5 +1,4 @@
-import StaffManagement from "@/components/staff-page/staff-management";
-import React from "react";
+import StaffManagement from "@/components/staff/staff-management";
 
 const page = () => {
   return (

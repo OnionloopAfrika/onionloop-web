@@ -35,7 +35,7 @@ export default function QuickActions() {
     <div className="space-y-[12px]">
       <p className="font-[600] text-[16px] text-[#363636]">Quick Actions</p>
 
-      <div className="grid grid-cols-4 gap-[16px]">
+      <div className="grid grid-cols-4 gap-[16px] max-lg:grid-cols-2">
         {actions.map((item, i) => (
           <Card
             className="rounded-[4px] min-h-[84px] flex flex-col justify-center items-center gap-[12px] py-[10px] px-[20px]"

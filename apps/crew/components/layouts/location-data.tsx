@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Input from "../ui/input";
 import Select from "../ui/select";
-import { Search } from "../staff-page/icon";
+import { SearchIcon } from "../icons/svgs";
 import LocationList from "./location-table";
 import { LocationItem } from "@/types/types";
 
@@ -100,7 +100,7 @@ export default function LocationManagement({
                             placeholder="Search by location name..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            prefixicon={<Search />}
+                            prefixicon={<SearchIcon />}
                             className="w-full h-[48px] !bg-[#F7F7F7] border-none rounded-lg text-[14px] placeholder-gray-400 focus:outline-none"
                         />
                     </div>

@@ -8,6 +8,7 @@ interface SwitchProps {
   size?: "sm" | "md" | "lg" | "xl";
   disabled?: boolean;
   id?: string;
+  "aria-labelledby"?: string;
 }
 
 export const Switch: React.FC<SwitchProps> = ({
@@ -16,6 +17,7 @@ export const Switch: React.FC<SwitchProps> = ({
   size = "md",
   disabled = false,
   id,
+  "aria-labelledby": ariaLabelledBy,
 }) => {
   const sizes = {
     sm: {
@@ -51,6 +53,7 @@ export const Switch: React.FC<SwitchProps> = ({
         id={id}
         role="switch"
         aria-checked={checked}
+        aria-labelledby={ariaLabelledBy}
         tabIndex={0}
         onClick={() => !disabled && onCheckedChange(!checked)}
         onKeyDown={(e) => {

@@ -6,6 +6,7 @@ import { Toggle } from "../toggle";
 import Switch from "../ui/switch";
 import Select from "../ui/select";
 import Button from "../ui/button";
+import Card from "../card";
 
 export function MobileAppSettings() {
   const [settings, setSettings] = useState({
@@ -24,10 +25,11 @@ export function MobileAppSettings() {
   };
 
   return (
-    <div className="p-[24px] rounded-[12px] shadow-[0_0_15px_rgba(0,0,0,0.15)] space-y-[40px] bg-white">
+    <Card className="p-[24px] rounded-[12px]  space-y-[40px]">
       <ProfileHeader
         title="Mobile App Settings"
         subtitle="Control the staff app experience"
+        className="border-b border-b-[#C7C7C7]"
       />
 
       <div className="space-y-[24px]">
@@ -68,6 +70,7 @@ export function MobileAppSettings() {
         />
 
         <Select
+          className="w-full"
           label="Session Timeout (minutes)"
           placeholder="13"
           value={sessionTimeout}
@@ -80,9 +83,9 @@ export function MobileAppSettings() {
         />
       </div>
 
-      <Button variant="primary" size="save">
+      <Button variant="primary" size="md">
         Save Settings
       </Button>
-    </div>
+    </Card>
   );
 }

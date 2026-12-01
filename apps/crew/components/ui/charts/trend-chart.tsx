@@ -41,6 +41,7 @@ interface TrendChartProps {
   showAllXAxisTicks?: boolean;
   showLegend?: boolean;
   height?: number;
+  titleClassName?: string;
 }
 
 export default function TrendChart({
@@ -58,11 +59,16 @@ export default function TrendChart({
   showAllXAxisTicks = false,
   showLegend = true,
   height = 300,
+  titleClassName,
 }: TrendChartProps) {
   return (
     <Card className="w-full  ">
       <div className="mb-1 flex items-start justify-between gap-4">
-        <CardHeader title={title} subtitle={subtitle ?? ""} />
+        <CardHeader
+          title={title}
+          subtitle={subtitle ?? ""}
+          titleClassName={titleClassName}
+        />
 
         {ranges && ranges.length > 0 && (
           <div className="flex shrink-0 gap-2">

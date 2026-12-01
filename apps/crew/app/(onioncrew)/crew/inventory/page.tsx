@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  DangerIcon,
-  MultiplyIcon,
-  VerifyIcon,
-} from "@/components/icons/svgs";
+import { DangerIcon, MultiplyIcon, VerifyIcon } from "@/components/icons/svgs";
 import { EmptyProducts } from "@/components/inventory/empty-product";
 import { InventoryStats } from "@/components/inventory/inventory-stats";
 import { ProductTable } from "@/components/inventory/product-table";
@@ -65,7 +61,7 @@ const InventoryPage = () => {
           onProductSaved={setSavedProductName}
         />
       ) : (
-        <div className="space-y-[42px]">
+        <div className="space-y-[24px]">
           {/* <div className="space-y-[16px]">
             {warning.map((items, i) => (
               <Warning

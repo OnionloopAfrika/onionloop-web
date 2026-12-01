@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ProfileHeader } from "../profile-header";
 import { FAQ_DATA } from "@/lib/mockdata/faq";
+import Card from "../card";
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -12,10 +13,11 @@ export function Faq() {
   };
 
   return (
-    <div className="space-y-10 p-6 rounded-xl shadow-[0_0_15px_rgba(0,0,0,0.15)] bg-white">
+    <Card className="space-y-10 p-6 rounded-xl ">
       <ProfileHeader
         title="Frequently Asked Questions"
         subtitle="Quick answers to common questions"
+        className="border-b border-b-[#C7C7C7]"
       />
 
       <div className="space-y-4">
@@ -25,7 +27,7 @@ export function Faq() {
           return (
             <div
               key={index}
-              className="border-b border-[#E5E5E5] pb-3"
+              className="border-b border-[#E5E5E5] pb-3 last:border-b-0"
             >
               <button
                 onClick={() => toggle(index)}
@@ -36,8 +38,9 @@ export function Faq() {
                 </p>
 
                 <svg
-                  className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""
-                    }`}
+                  className={`transition-transform duration-300 ${
+                    isOpen ? "rotate-180" : ""
+                  }`}
                   width="20"
                   height="20"
                   viewBox="0 0 20 20"
@@ -54,14 +57,12 @@ export function Faq() {
               </button>
 
               {isOpen && (
-                <p className="mt-3 text-[14px] text-[#6C6C6C]">
-                  {item.answer}
-                </p>
+                <p className="mt-3 text-[14px] text-[#6C6C6C]">{item.answer}</p>
               )}
             </div>
           );
         })}
       </div>
-    </div>
+    </Card>
   );
 }

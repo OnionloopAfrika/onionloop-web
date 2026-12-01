@@ -1,16 +1,19 @@
-"use client"
+"use client";
 
+import Card from "../card";
 import { ProfileHeader } from "../profile-header";
+import Badge from "../ui/badge";
 import Button from "../ui/button";
 import { useRouter } from "next/navigation";
 
 export function Billing() {
-  const router = useRouter()
+  const router = useRouter();
   return (
-    <div className="space-y-10 p-6 rounded-xl shadow-[0_0_15px_rgba(0,0,0,0.15)] bg-white">
+    <Card className="space-y-10 p-6 rounded-xl ">
       <ProfileHeader
         title="Billing & Plan"
         subtitle="Your current subscription"
+        className="border-b border-b-[#C7C7C7]"
       />
 
       <div className="space-y-6">
@@ -25,23 +28,34 @@ export function Billing() {
           </div>
           <div className="space-y-1.25">
             <p className="font-medium text-[14px] text-[#131313]">#15,000/mo</p>
-            <span className="rounded-full p-0.75 bg-[#04802E] font-normal text-[12.64px] text-white">
-              Active
-            </span>
+
+            <Badge variant="support_resolved"> Active</Badge>
           </div>
         </div>
 
         <div className="flex  ">
           <div className="flex gap-2.5">
-            <Button variant="outline" size="md" onClick={() => router.push("/profile/account-settings/manage-billing")}>
+            <Button
+              variant="outline"
+              size="md"
+              onClick={() =>
+                router.push("/crew/profile/account-settings/manage-billing")
+              }
+            >
               Manage Billing
             </Button>
-            <Button variant="outline" size="md" onClick={() => router.push("/profile/account-settings/upgrade-plan")}>
+            <Button
+              variant="outline"
+              size="md"
+              onClick={() =>
+                router.push("/crew/profile/account-settings/upgrade-plan")
+              }
+            >
               Upgrade Plan
             </Button>
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }

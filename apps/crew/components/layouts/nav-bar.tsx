@@ -27,7 +27,7 @@ import {
 import { notis } from "@/lib/mockdata/notis";
 import { SearchInput } from "@/components/ui/search-input";
 import { useSubdomain } from "@/hooks/useSubdomain";
-import { NavItem } from "@/utils/constant/navigation";
+import { NavItem, NavSection } from "@/utils/constant/navigation";
 import NotificationDropdown from "../notifications/notification-dropdown";
 import LogoutConfirmationModal from "./logout-confirmation-modal";
 
@@ -40,6 +40,7 @@ interface DashboardNavProps {
   messageCount?: number;
   notificationCount?: number;
   navItems?: NavItem[];
+  navSections?: NavSection[];
   showLogo?: boolean;
   productNav: {
     id: string;
@@ -56,6 +57,7 @@ export default function DashboardNav({
   messageCount = 1,
   notificationCount,
   navItems = [],
+  navSections,
   showLogo = true,
   productNav = [],
 }: DashboardNavProps) {
@@ -544,33 +546,87 @@ export default function DashboardNav({
                 </div>
               )}
 
-              {navItems.map((item) => {
-                const isActive = pathname.startsWith(item.href);
-                return (
-                  <button
-                    key={item.key}
-                    onClick={() => {
-                      router.push(item.href);
-                      setIsMenuOpen(false);
-                    }}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14.5px] transition-all duration-200 cursor-pointer ${
-                      isActive
-                        ? "bg-[#B5E3C4] text-[#024E44] font-[500] shadow-sm"
-                        : "text-gray-500 hover:bg-gray-50 font-[500]"
-                    }`}
-                  >
-                    <div
-                      className={`transition-colors duration-200 ${isActive ? "text-[#024E44]" : "text-gray-400"}`}
-                    >
-                      {isActive
-                        ? item.activeIcon("#024E44")
-                        : item.icon("#9CA3AF")}
+              {navSections
+                ? navSections.map((section, index) => (
+                    <div key={section.label} className="space-y-2 px-2">
+                      <p className="mb-3 px-4 text-[12px] font-semibold uppercase tracking-[0.02em] text-[#8A8A8A]">
+                        {section.label}
+                      </p>
+                      <div className="space-y-2">
+                        {section.items.map((item) => {
+                          const isActive = pathname.startsWith(item.href);
+                          return (
+                            <button
+                              key={item.key}
+                              type="button"
+                              aria-current={isActive ? "page" : undefined}
+                              onClick={() => {
+                                router.push(item.href);
+                                setIsMenuOpen(false);
+                              }}
+                              className={`group flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-left transition-all duration-200 ${
+                                isActive
+                                  ? "bg-[#B5E3C4] text-[#024E44] text-[16px] font-[600]"
+                                  : "text-[#8A8A8A] text-[16px] font-[500] hover:bg-gray-50"
+                              }`}
+                            >
+                              <span className="flex items-center gap-[8px]">
+                                <span
+                                  className={
+                                    isActive
+                                      ? "text-[#024E44]"
+                                      : "text-gray-400 group-hover:text-gray-600"
+                                  }
+                                >
+                                  {isActive
+                                    ? item.activeIcon("#024E44")
+                                    : item.icon("#9CA3AF")}
+                                </span>
+                                {item.label}
+                              </span>
+                              {item.badge !== undefined && (
+                                <span className="flex min-w-[18px] items-center justify-center rounded-full bg-[#D32F2F] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                                  {item.badge}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {index < navSections.length - 1 && (
+                        <div className="mx-4 mt-6 h-px bg-gray-100" />
+                      )}
                     </div>
-                    {item.label}
-                  </button>
-                );
-              })}
+                  ))
+                : navItems.map((item) => {
+                    const isActive = pathname.startsWith(item.href);
+                    return (
+                      <button
+                        key={item.key}
+                        onClick={() => {
+                          router.push(item.href);
+                          setIsMenuOpen(false);
+                        }}
+                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14.5px] transition-all duration-200 cursor-pointer ${
+                          isActive
+                            ? "bg-[#B5E3C4] text-[#024E44] font-[500] shadow-sm"
+                            : "text-gray-500 hover:bg-gray-50 font-[500]"
+                        }`}
+                      >
+                        <div
+                          className={`transition-colors duration-200 ${isActive ? "text-[#024E44]" : "text-gray-400"}`}
+                        >
+                          {isActive
+                            ? item.activeIcon("#024E44")
+                            : item.icon("#9CA3AF")}
+                        </div>
+                        {item.label}
+                      </button>
+                    );
+                  })}
 
+              {!navSections && (
+                <>
               <button
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14.5px] transition-all duration-200 cursor-pointer ${
                   active === "messages"
@@ -649,8 +705,11 @@ export default function DashboardNav({
                 </div>
                 Notifications
               </button>
+                </>
+              )}
             </div>
 
+            {!navSections && (
             <div className="p-4 border-t border-gray-100 mt-auto">
               <button
                 type="button"
@@ -676,6 +735,7 @@ export default function DashboardNav({
                 Log Out
               </button>
             </div>
+            )}
           </div>
         </div>
       )}
