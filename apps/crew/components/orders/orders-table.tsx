@@ -274,7 +274,7 @@ export const OrdersTable = ({
         </div>
 
         <div className="overflow-x-auto">
-          <Table style={{ minWidth: "850px" }}>
+          <Table style={{ minWidth: "900px" }}>
             <TableHeader>
               <TableRow>
                 <TableHead>Order ID</TableHead>
@@ -309,7 +309,7 @@ export const OrdersTable = ({
                     <TableCell>
                       <Badge
                         variant={badge.variant}
-                        className="!min-h-6 !px-3 !text-[11px]"
+                        className="!min-h-6 !px-3 !text-[11px] flex"
                       >
                         {badge.label}
                       </Badge>

@@ -15,7 +15,7 @@ export const OrdersPage = () => {
 
       <div className="space-y-[16px]">
         <Tabs defaultValue="All">
-          <Card className="p-[16px] rounded-[16px] flex items-center justify-start">
+          <Card className="p-[16px] rounded-[16px] flex items-center justify-start mb-4">
             <NavTabsList>
               <NavTabsTrigger value="All">All</NavTabsTrigger>
               <NavTabsTrigger value="Successful">Successful</NavTabsTrigger>

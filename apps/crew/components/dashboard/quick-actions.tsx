@@ -1,3 +1,4 @@
+"use client"
 import React from "react";
 import {
   AddStaffIcon,
@@ -13,21 +14,25 @@ export default function QuickActions() {
     {
       title: "Add product",
       icon: <PlusIcon color="#04907E" />,
+      href: "/crew/inventory?action=add-product"
     },
 
     {
       title: "Add Staff",
       icon: <AddStaffIcon />,
+      href: "/crew/staffs?action=add-staff"
     },
 
     {
       title: "Export Report",
       icon: <ExportReportIcon />,
+      href: "/crew/reports?action=export-report"
     },
 
     {
       title: "View Transactions",
       icon: <OpenTransactionsIcon />,
+      href: "/crew/transactions"
     },
   ];
 
@@ -40,6 +45,9 @@ export default function QuickActions() {
           <Card
             className="rounded-[4px] min-h-[84px] flex flex-col justify-center items-center gap-[12px] py-[10px] px-[20px]"
             key={i}
+            onClick={() => {
+              window.location.href = item.href;
+            }}
           >
             {item.icon}
 
