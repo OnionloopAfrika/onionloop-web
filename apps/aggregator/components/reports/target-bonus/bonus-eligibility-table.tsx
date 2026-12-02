@@ -34,7 +34,7 @@ const BONUS_ROWS = [
 export default function BonusEligibilityTable() {
   return (
     <section>
-      <h3 className="border-b border-[#E5E7EB] px-[16px] py-[14px] text-[10px] font-[700] text-[#04907E]">
+      <h3 className="border-b border-[#E5E7EB] px-[16px] py-[14px] text-[12px] font-[600] text-[#04907E]">
         BONUS ELIGIBILITY
       </h3>
       <div className="overflow-x-auto">

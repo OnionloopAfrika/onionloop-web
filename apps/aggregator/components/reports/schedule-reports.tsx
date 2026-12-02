@@ -124,24 +124,30 @@ export default function ScheduleReports() {
               onValueChange={setReportTemplate}
               className="w-full"
               options={[
-                { value: "executive-summary", label: "Executive Summary" },
-                { value: "daily-ops-summary", label: "Daily Ops Summary" },
-                { value: "kyc-approval-log", label: "KYC Approval Log" },
                 {
-                  value: "merchant-onboarding",
-                  label: "Merchant Onboarding Report",
+                  value: "Commission & Earnings Statement",
+                  label: "Commission & Earnings Statement",
                 },
                 {
-                  value: "agent-float-payout",
-                  label: "Agent Float & Payout Report",
+                  value: "Target & Bonus Report",
+                  label: "Target & Bonus Report",
                 },
                 {
-                  value: "aggregator-commission",
-                  label: "Aggregator Commission Report",
+                  value: "Network Performance Report",
+                  label: "Network Performance Report",
+                },
+
+                {
+                  value: "Onboarding & Activation Report",
+                  label: "Onboarding & Activation Report",
                 },
                 {
-                  value: "dispute-resolution",
-                  label: "Dispute Resolution Log",
+                  value: "Account & Settlement Statement",
+                  label: "Account & Settlement Statement",
+                },
+                {
+                  value: "Compliance & Verification Log",
+                  label: "Compliance & Verification Log",
                 },
               ]}
             />

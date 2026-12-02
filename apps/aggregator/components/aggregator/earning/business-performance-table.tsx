@@ -189,12 +189,13 @@ export const BusinessPerformanceTable: React.FC<
   return (
     <>
       <div className="w-full bg-white rounded-[16px] border border-[#E5E7EB] shadow-sm overflow-hidden font-sans">
-        <div className="p-4 border-b border-[#F3F4F6] flex flex-col sm:flex-row items-center gap-3">
-          <div className="">
+        <div className="p-4 border-b border-[#F3F4F6] flex  lg:flex-row items-center gap-3 max-lg:grid max-lg:grid-cols-1">
+          <div className="max-lg:w-full">
             <SearchInput
               placeholder="Search business name"
               value={searchValue}
               onChange={handleSearchChange}
+              className="!max-lg:w-full  "
             />
           </div>
           <div className=" max-lg:w-full">

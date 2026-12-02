@@ -250,7 +250,7 @@ export default function AggTransaction() {
 
       <div className="w-full bg-white rounded-[12px] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] font-sans">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4">
-          <div className="flex items-center gap-3 max-lg:flex-col w-fit p-4">
+          <div className="flex items-center gap-3 max-lg:grid max-lg:grid-cols-1 max-lg:w-full w-fit p-4">
             <div className="">
               <SearchInput
                 value={searchQuery}

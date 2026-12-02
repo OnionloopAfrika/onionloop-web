@@ -8,17 +8,23 @@ import TopPerformanceTable from "./top-performance-table";
 
 export default function NetworkPerformancePreview() {
   return (
-    <article className="overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-sm print:rounded-none print:border-0 print:shadow-none">
-      <NetworkPerformanceSummary />
-      <div className="p-[8px]">
-        <NetworkVolumeChart />
-      </div>
-      <BusinessTypeTable />
-      <ActivityStatusTable />
-      <NetworkGrowthTable />
-      <TopPerformanceTable />
-      <DormantBusinessesTable />
-      <p className="border-t border-[#E5E7EB] p-[16px] font-[600]  leading-[1.6] text-[#6C6C6C]">
+    <>
+      <article className="overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-sm print:rounded-none print:border-0 print:shadow-none">
+        <NetworkPerformanceSummary />
+        <div className="p-[20px]">
+          <NetworkVolumeChart />
+        </div>
+
+        <div className="space-y-[48px] pt-[40px]">
+          <BusinessTypeTable />
+          <ActivityStatusTable />
+          <NetworkGrowthTable />
+          <TopPerformanceTable />
+          <DormantBusinessesTable />
+        </div>
+      </article>
+
+      <p className=" p-[16px] font-[600]  leading-[1.6] text-[#6C6C6C]">
         <span className="font-[600] text-[#04907E] text-[14px]">
           Notes &amp; Insights:
         </span>
@@ -28,6 +34,6 @@ export default function NetworkPerformancePreview() {
           them.
         </span>
       </p>
-    </article>
+    </>
   );
 }

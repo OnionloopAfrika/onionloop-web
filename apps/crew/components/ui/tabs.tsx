@@ -76,7 +76,7 @@ function TodaysMenuTabList({ children, className, ...props }: TabsListProps) {
 function NavTabsList({ children, className, ...props }: TabsListProps) {
   return (
     <div
-      className={`flex gap-[8px] rounded-[12px] p-[4px] bg-[#F7F7F7] w-fit   ${className}`}
+      className={`flex gap-[8px] rounded-[12px] p-[4px] bg-[#F7F7F7] w-fit max-w-full overflow-x-auto ${className ?? ""}`}
       {...props}
     >
       {children}

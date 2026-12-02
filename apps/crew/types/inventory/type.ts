@@ -28,7 +28,7 @@ export interface ProductFormState {
 
 export interface AddProductProps {
   open: boolean;
-  setOpen: Dispatch<SetStateAction<boolean>>;
+  setOpen: (open: boolean) => void;
   onProductAdded?: (product: Product) => void;
   onProductSaved?: (productName: string) => void;
 }

@@ -253,9 +253,7 @@ export const EarningsTableSection: React.FC<EarningsTableProps> = ({
   );
   const [searchValue, setSearchValue] = useState("");
   const [dateValue, setDateValue] = useState("08-05-2026");
-  const [selectedDate, setSelectedDate] = useState<Date>(
-    new Date(2026, 4, 8),
-  );
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date(2026, 4, 8));
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const datePickerRef = useRef<HTMLDivElement>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -325,7 +323,7 @@ export const EarningsTableSection: React.FC<EarningsTableProps> = ({
 
       <TabsContent value={activeTab}>
         <div className="bg-white rounded-[16px] border border-[#E5E7EB] shadow-sm overflow-hidden">
-          <div className="w-full  md:w-1/2 p-4 border-b border-[#F3F4F6] flex flex-col sm:flex-row  items-center gap-3">
+          <div className="w-full  md:w-1/2 p-4 border-b border-[#F3F4F6] flex flex-col sm:flex-row  items-center gap-3   max-lg:grid max-lg:grid-cols-1">
             <div className="">
               <SearchInput
                 placeholder="Search business name"

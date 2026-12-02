@@ -9,12 +9,46 @@ import Button from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { initialProducts } from "@/lib/mockdata/inventory";
 import { Product } from "@/types/inventory/type";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useState } from "react";
 
-const InventoryPage = () => {
+// URL contract: /inventory?action=add-product opens the "add product" modal
+const ACTION_PARAM = "action";
+const ADD_PRODUCT_ACTION = "add-product";
+
+const InventoryContent = () => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
   const [products, setProducts] = useState<Product[]>([]);
-  const [open, setOpen] = useState(false);
+  const [isHydrated, setIsHydrated] = useState(false);
   const [savedProductName, setSavedProductName] = useState<string | null>(null);
+
+  // Modal state lives in the URL, so copy/paste, refresh and back/forward all work
+  const open = searchParams.get(ACTION_PARAM) === ADD_PRODUCT_ACTION;
+
+  const setOpen = useCallback(
+    (nextOpen: boolean) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (nextOpen) {
+        params.set(ACTION_PARAM, ADD_PRODUCT_ACTION);
+      } else {
+        params.delete(ACTION_PARAM);
+      }
+      const query = params.toString();
+      const url = query ? `${pathname}?${query}` : pathname;
+
+      if (nextOpen) {
+        // push: browser back button closes the modal
+        router.push(url, { scroll: false });
+      } else {
+        // replace: closing doesn't leave a stale "open" entry behind
+        router.replace(url, { scroll: false });
+      }
+    },
+    [pathname, router, searchParams],
+  );
 
   useEffect(() => {
     const stored = localStorage.getItem("products");
@@ -28,11 +62,14 @@ const InventoryPage = () => {
     } else {
       setProducts(initialProducts);
     }
+    setIsHydrated(true);
   }, []);
 
   useEffect(() => {
+    // don't overwrite saved products with the empty initial state
+    if (!isHydrated) return;
     localStorage.setItem("products", JSON.stringify(products));
-  }, [products]);
+  }, [products, isHydrated]);
 
   const handleAddProduct = (newProduct: Product) => {
     setProducts((prev) => [newProduct, ...prev]);
@@ -62,23 +99,9 @@ const InventoryPage = () => {
         />
       ) : (
         <div className="space-y-[24px]">
-          {/* <div className="space-y-[16px]">
-            {warning.map((items, i) => (
-              <Warning
-                icon={
-                  <div className=" w-[24px] h-[24px] flex justify-center items-center bg-[#FEF6E7] rounded-[8px] border border-[#FBE2B7]">
-                    <DangerIcon className="w-[9px] h-[8.5px] text-[#DD900D]" />
-                  </div>
-                }
-                text={items.warning}
-                cancel={
-                  <MultiplyIcon className="w-[20px] h-[20px] text-[#DD900D]" />
-                }
-              />
-            ))}
-          </div> */}
-
           <InventoryStats
+            open={open}
+            setOpen={setOpen}
             onProductAdded={handleAddProduct}
             onProductSaved={setSavedProductName}
           />
@@ -88,7 +111,7 @@ const InventoryPage = () => {
                 <DangerIcon className="w-[9px] h-[8.5px] text-[#DD900D]" />
               </div>
             }
-            text="3 products are running low on stock — restock soon to avoid disruptions."
+            text="3 products are running low on stock — restock soon to avoid disruptions."
             cancel={
               <MultiplyIcon className="w-[20px] h-[20px] text-[#DD900D]" />
             }
@@ -133,5 +156,12 @@ const InventoryPage = () => {
     </div>
   );
 };
+
+// useSearchParams requires a Suspense boundary in the App Router
+const InventoryPage = () => (
+  <Suspense fallback={null}>
+    <InventoryContent />
+  </Suspense>
+);
 
 export default InventoryPage;

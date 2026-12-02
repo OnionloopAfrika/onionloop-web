@@ -6,15 +6,21 @@ import TargetScorecardTable from "./target-scorecard-table";
 
 export default function TargetBonusPreview() {
   return (
-    <article className="overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-sm print:rounded-none print:border-0 print:shadow-none">
-      <TargetBonusSummary />
-      <div className="p-[8px]">
-        <BusinessVolumeChart />
-      </div>
-      <TargetScorecardTable />
-      <BonusEligibilityTable />
-      <TargetProjectionTable />
-      <p className="border-t border-[#E5E7EB] p-[16px] text-[12px] leading-[1.6] text-[#6C6C6C]">
+    <>
+      <article className="overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-sm print:rounded-none print:border-0 print:shadow-none">
+        <TargetBonusSummary />
+
+        <div className="space-y-[48px] pt-[40px]">
+          <div className="p-[20px]">
+            <BusinessVolumeChart />
+          </div>
+          <TargetScorecardTable />
+          <BonusEligibilityTable />
+          <TargetProjectionTable />
+        </div>
+      </article>
+
+      <p className=" p-[16px] text-[12px] leading-[1.6] text-[#6C6C6C]">
         <span className="font-[600] text-[14px] text-[#04907E]">
           Notes &amp; Insights:
         </span>
@@ -24,6 +30,6 @@ export default function TargetBonusPreview() {
           dormant rate under 20% and unlock the retention bonus.
         </span>
       </p>
-    </article>
+    </>
   );
 }

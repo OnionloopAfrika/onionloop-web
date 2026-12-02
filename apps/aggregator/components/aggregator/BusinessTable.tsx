@@ -95,7 +95,7 @@ export const BusinessTable: React.FC<BusinessTableProps> = ({
 
       <TabsContent value={activeTab}>
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-          <div className=" p-4 border-b border-gray-100 flex flex-col sm:flex-row  items-center gap-3">
+          <div className=" p-4 border-b border-gray-100 flex flex-col sm:flex-row  items-center gap-3 max-lg:grid max-lg:grid-cols-1">
             <div className="">
               <SearchInput
                 placeholder="Search business name"

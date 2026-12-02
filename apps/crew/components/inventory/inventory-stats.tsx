@@ -7,8 +7,7 @@ import Badge, { type BadgeVariant } from "../ui/badge";
 import { Modal } from "../ui/modal";
 import { AddProductForm } from "./add-product-form";
 import { Product } from "@/types/inventory/type";
-import { useState } from "react";
-import { DownloadIcon, DownloadIconSolid, PlusIcon } from "../icons/svgs";
+import { DownloadIconSolid, PlusIcon } from "../icons/svgs";
 import Card from "../card";
 
 const inventoryStatBadgeVariants: Record<string, BadgeVariant> = {
@@ -18,14 +17,17 @@ const inventoryStatBadgeVariants: Record<string, BadgeVariant> = {
 };
 
 export function InventoryStats({
+  open,
+  setOpen,
   onProductAdded,
   onProductSaved,
 }: {
+  // controlled by the page, which derives `open` from the URL (?action=add-product)
+  open: boolean;
+  setOpen: (open: boolean) => void;
   onProductAdded?: (product: Product) => void;
   onProductSaved?: (productName: string) => void;
 }) {
-  const [open, setOpen] = useState(false);
-
   const handleAddProduct = (product: Product) => {
     onProductAdded?.(product);
     setOpen(false);
@@ -75,15 +77,14 @@ export function InventoryStats({
                   </p>
 
                   <div
-                    className={`p-2 rounded-[8px] flex justify-center items-center ${
-                      stat.desc === "Total products"
+                    className={`p-2 rounded-[8px] flex justify-center items-center ${stat.desc === "Total products"
                         ? "bg-[#C2EAD0] text-[#04802E]"
                         : stat.desc === "Low stock items"
                           ? "bg-[#FEF6E7] text-[#DD900D]"
                           : stat.desc === "Out of stock"
                             ? "bg-[#FBEAE9] text-[#CB1A14]"
                             : ""
-                    }`}
+                      }`}
                   >
                     <Icon className="w-[18px] h-[18px]" />
                   </div>

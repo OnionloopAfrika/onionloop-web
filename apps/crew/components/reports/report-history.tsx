@@ -252,7 +252,7 @@ export default function ReportHistory() {
         </div>
 
         <div className="w-full overflow-x-auto">
-          <Table>
+          <Table style={{ minWidth: "900px" }}>
             <TableHeader>
               <TableRow>
                 <TableHead style={{ width: "30%" }}>Report</TableHead>
