@@ -6,13 +6,19 @@ import VerificationQueueTable from "./verification-queue-table";
 
 export default function ComplianceVerificationPreview() {
   return (
-    <article className="overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-sm print:rounded-none print:border-0 print:shadow-none">
-      <ComplianceSummary />
-      <KycLevelsTable />
-      <AddressVisitTable />
-      <VerificationQueueTable />
-      <BusinessChangeRequestsTable />
-      <p className="border-t border-[#E5E7EB] p-[16px] text-[12px] leading-[1.6] text-[#6C6C6C]">
+    <>
+      <article className="overflow-hidden rounded-[12px] border border-[#E5E7EB] bg-white shadow-sm print:rounded-none print:border-0 print:shadow-none">
+        <ComplianceSummary />
+
+        <div className="space-y-[48px] pt-[40px]">
+          <KycLevelsTable />
+          <AddressVisitTable />
+          <VerificationQueueTable />
+          <BusinessChangeRequestsTable />
+        </div>
+      </article>
+
+      <p className=" p-[16px] text-[12px] leading-[1.6] text-[#6C6C6C]">
         <span className="font-[600] text-[#04907E] text-[14px]">
           Notes &amp; Insights:
         </span>
@@ -24,6 +30,6 @@ export default function ComplianceVerificationPreview() {
           active count from the effective date.
         </span>
       </p>
-    </article>
+    </>
   );
 }

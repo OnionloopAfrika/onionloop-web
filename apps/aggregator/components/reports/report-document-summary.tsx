@@ -49,7 +49,7 @@ export default function ReportDocumentSummary({
         </dl>
 
         <p className="text-[14px] font-normal leading-[1.6] text-[#6C6C6C]">
-          <span className="font-[600] text-[14px] text-[#04907E]">
+          <span className="font-[600] text-[14px] text-[#04907E] mr-[4px]">
             SUMMARY:
           </span>
           {summary}

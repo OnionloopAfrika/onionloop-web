@@ -229,7 +229,6 @@ export const BRANCH_MANAGER_NAV_SECTIONS: NavSection[] = [
   },
 ];
 
-
 export const AGGREGATOR_NAV_SECTIONS: NavSection[] = [
   {
     label: "OVERVIEW",

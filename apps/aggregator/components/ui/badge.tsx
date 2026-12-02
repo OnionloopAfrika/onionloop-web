@@ -51,7 +51,7 @@ const variantStyles: Record<BadgeVariant, string> = {
   dormant: "bg-[#EBEBEB] px-[12px] font-[500] text-[14px] text-[#04802E]",
   suspended: "bg-[#FBEAE9] px-[12px] font-[500] text-[14px] text-[#CB1A14]",
   tier: "bg-[#B5E3C4] px-[10px] font-[500] text-[14px] text-[#024E44]",
-  pending: "bg-[#FBE2B7] px-[10px] font-[500] text-[14px] text-[#DD900D]",
+  pending: "bg-[#FEF6E7] px-[10px] font-[500] text-[14px] text-[#DD900D]",
   open: "bg-[#FEF6E7] px-[12px] font-[500] text-[14px] text-[#DD900D]",
   in_review: "bg-[#FEF6E7] px-[12px] font-[500] text-[14px] text-[#DD900D]",
   escalated: "bg-[#FBEAE9] px-[12px] font-[500] text-[14px] text-[#CB1A14]",

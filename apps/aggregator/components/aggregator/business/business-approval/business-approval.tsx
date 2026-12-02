@@ -190,6 +190,7 @@ export function BusinessApproval() {
       <div className="w-full bg-white rounded-[12px] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] font-sans">
         <div className="">
           <SearchBar
+            mobileFullWidth
             searchPlaceholder="Search business name..."
             searchValue={searchQuery}
             onSearchChange={(value) => {

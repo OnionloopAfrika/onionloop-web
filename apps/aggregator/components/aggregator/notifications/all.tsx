@@ -49,8 +49,8 @@ export default function All() {
 
   return (
     <div className="p-[24px] space-y-[24px] border border-[#E5E7EB] bg-white rounded-[8px]">
-      <div className="flex justify-between items-center">
-        <div className="flex items-center gap-[9px]  w-fit">
+      <div className="flex justify-between items-center max-lg:grid max-lg:grid-cols-1 gap-[20px]">
+        <div className="flex items-center gap-[9px]  w-fit max-lg:grid max-lg:grid-cols-1 max-lg:w-full">
           <SearchInput />
           <Select placeholder="All Status" />
           <Select placeholder="This Month" />

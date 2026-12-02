@@ -174,7 +174,7 @@ export function VerificationQueue() {
   return (
     <>
       <div className="w-full bg-white rounded-[12px] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] font-sans">
-        <div className="flex flex-col md:flex-row md:items-center gap-3 p-4">
+        <div className="flex  md:flex-row md:items-center gap-3 p-4 max-lg:grid max-lg:grid-cols-1">
           <div className="relative ">
             <SearchInput
               value={searchQuery}
@@ -187,7 +187,7 @@ export function VerificationQueue() {
             />
           </div>
 
-          <div className="relative !max-lg:w-full !max-w-[150px]">
+          <div className="relative !max-lg:w-full max-w-[150px] !max-lg:max-w-full ">
             <Input
               placeholder="22-11-2026"
               value={
